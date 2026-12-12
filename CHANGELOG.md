@@ -1,3 +1,14 @@
+5.0.1 (2026-12-12)
+==================
+### Bug Fixes
+- Fix hang/panic on lone half-width voiced sound marks (`ﾞ`, `ﾟ`) [#27](https://github.com/PSeitz/wana_kana_rust/pull/27) (thanks @bardrop)
+```
+A lone half-width dakuten (`ﾞ`) or handakuten (`ﾟ`) caused an integer underflow
+panic in debug builds and an infinite loop in release builds during `to_hiragana`
+and `to_romaji` conversion. Unmatched half-width marks are now passed through
+unchanged.
+```
+
 5.0.0 (2026-05-08)
 ==================
 ### Breaking Changes
