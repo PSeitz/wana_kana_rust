@@ -4,6 +4,7 @@ use crate::is_romaji::*;
 use crate::options::Options;
 use crate::utils::halfwidth_katakana_to_hiragana::halfwidth_katakana_to_hiragana;
 use crate::utils::hiragana_to_katakana::*;
+use crate::utils::is_char_english_punctuation::is_char_english_punctuation;
 use crate::utils::romaji_to_hiragana::*;
 
 /// Convert input to [Katakana](https://en.wikipedia.org/wiki/Katakana)
@@ -22,7 +23,14 @@ pub fn to_katakana_with_opt(input: &str, options: Options) -> String {
 
     if config.pass_romaji {
         hiragana_to_katakana(input)
-    } else if is_romaji(input) || is_mixed(input) {
+    } else if is_romaji(input)
+        || is_mixed(input)
+        || input
+            .chars()
+            .next()
+            .map(is_char_english_punctuation)
+            .unwrap_or(false)
+    {
         let romaji = romaji_to_hiragana(input, config);
         hiragana_to_katakana(&romaji)
     } else {
@@ -109,6 +117,15 @@ mod tests {
             assert_eq!(to_katakana_with_opt("we", with_obsolete_kana()), "ヱ");
         }
     }
+
+    #[test]
+    fn converts_input_starting_with_english_punctuation() {
+        assert_eq!(to_katakana("‘"), "「");
+        assert_eq!(to_katakana("‘zazen’"), "「ザゼン」");
+        assert_eq!(to_katakana("“sushi”"), "『スシ』");
+        assert_eq!(to_katakana("(kanji 漢字)"), "（カンジ 漢字）");
+    }
+
     mod pass_romaji {
         use super::*;
 
