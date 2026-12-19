@@ -444,6 +444,49 @@ lazy_static! {
                                         },
                                     ),
                                     (
+                                        'w',
+                                        Node {
+                                            transitions: vec![
+                                                (
+                                                    'a',
+                                                    Node {
+                                                        transitions: vec![],
+                                                        output: Some("っくぁ"),
+                                                    },
+                                                ),
+                                                (
+                                                    'e',
+                                                    Node {
+                                                        transitions: vec![],
+                                                        output: Some("っくぇ"),
+                                                    },
+                                                ),
+                                                (
+                                                    'i',
+                                                    Node {
+                                                        transitions: vec![],
+                                                        output: Some("っくぃ"),
+                                                    },
+                                                ),
+                                                (
+                                                    'o',
+                                                    Node {
+                                                        transitions: vec![],
+                                                        output: Some("っくぉ"),
+                                                    },
+                                                ),
+                                                (
+                                                    'u',
+                                                    Node {
+                                                        transitions: vec![],
+                                                        output: Some("っくぅ"),
+                                                    },
+                                                ),
+                                            ],
+                                            output: None,
+                                        },
+                                    ),
+                                    (
                                         'y',
                                         Node {
                                             transitions: vec![
@@ -602,6 +645,49 @@ lazy_static! {
                             Node {
                                 transitions: vec![],
                                 output: Some("く"),
+                            },
+                        ),
+                        (
+                            'w',
+                            Node {
+                                transitions: vec![
+                                    (
+                                        'a',
+                                        Node {
+                                            transitions: vec![],
+                                            output: Some("くぁ"),
+                                        },
+                                    ),
+                                    (
+                                        'e',
+                                        Node {
+                                            transitions: vec![],
+                                            output: Some("くぇ"),
+                                        },
+                                    ),
+                                    (
+                                        'i',
+                                        Node {
+                                            transitions: vec![],
+                                            output: Some("くぃ"),
+                                        },
+                                    ),
+                                    (
+                                        'o',
+                                        Node {
+                                            transitions: vec![],
+                                            output: Some("くぉ"),
+                                        },
+                                    ),
+                                    (
+                                        'u',
+                                        Node {
+                                            transitions: vec![],
+                                            output: Some("くぅ"),
+                                        },
+                                    ),
+                                ],
+                                output: None,
                             },
                         ),
                         (
@@ -1936,13 +2022,43 @@ lazy_static! {
                                     (
                                         'w',
                                         Node {
-                                            transitions: vec![(
-                                                'a',
-                                                Node {
-                                                    transitions: vec![],
-                                                    output: Some("っくぁ"),
-                                                },
-                                            )],
+                                            transitions: vec![
+                                                (
+                                                    'a',
+                                                    Node {
+                                                        transitions: vec![],
+                                                        output: Some("っくぁ"),
+                                                    },
+                                                ),
+                                                (
+                                                    'e',
+                                                    Node {
+                                                        transitions: vec![],
+                                                        output: Some("っくぇ"),
+                                                    },
+                                                ),
+                                                (
+                                                    'i',
+                                                    Node {
+                                                        transitions: vec![],
+                                                        output: Some("っくぃ"),
+                                                    },
+                                                ),
+                                                (
+                                                    'o',
+                                                    Node {
+                                                        transitions: vec![],
+                                                        output: Some("っくぉ"),
+                                                    },
+                                                ),
+                                                (
+                                                    'u',
+                                                    Node {
+                                                        transitions: vec![],
+                                                        output: Some("っくぅ"),
+                                                    },
+                                                ),
+                                            ],
                                             output: None,
                                         },
                                     ),
@@ -2010,13 +2126,43 @@ lazy_static! {
                         (
                             'w',
                             Node {
-                                transitions: vec![(
-                                    'a',
-                                    Node {
-                                        transitions: vec![],
-                                        output: Some("くぁ"),
-                                    },
-                                )],
+                                transitions: vec![
+                                    (
+                                        'a',
+                                        Node {
+                                            transitions: vec![],
+                                            output: Some("くぁ"),
+                                        },
+                                    ),
+                                    (
+                                        'e',
+                                        Node {
+                                            transitions: vec![],
+                                            output: Some("くぇ"),
+                                        },
+                                    ),
+                                    (
+                                        'i',
+                                        Node {
+                                            transitions: vec![],
+                                            output: Some("くぃ"),
+                                        },
+                                    ),
+                                    (
+                                        'o',
+                                        Node {
+                                            transitions: vec![],
+                                            output: Some("くぉ"),
+                                        },
+                                    ),
+                                    (
+                                        'u',
+                                        Node {
+                                            transitions: vec![],
+                                            output: Some("くぅ"),
+                                        },
+                                    ),
+                                ],
                                 output: None,
                             },
                         ),

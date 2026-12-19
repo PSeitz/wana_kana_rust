@@ -131,6 +131,14 @@ mod tests {
     }
 
     #[test]
+    fn converts_kw_and_cw_with_small_vowels() {
+        assert_eq!(to_kana("kwa kwi kwu kwe kwo"), "くぁ くぃ くぅ くぇ くぉ");
+        assert_eq!(to_kana("cwa cwi cwu cwe cwo"), "くぁ くぃ くぅ くぇ くぉ");
+        assert_eq!(to_kana("kkwi ccwo"), "っくぃ っくぉ");
+        assert_eq!(to_kana("KWI"), "クィ");
+    }
+
+    #[test]
     fn will_convert_punctuation_but_pass_through_spaces() {
         let en: String = EN_PUNC
             .iter()
