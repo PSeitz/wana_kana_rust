@@ -2,6 +2,7 @@
 pub(crate) mod hashmap_macro;
 pub mod get_chunk;
 pub mod halfwidth_katakana_to_hiragana;
+pub(crate) mod halfwidth_to_fullwidth_katakana;
 pub mod hiragana_to_katakana;
 pub mod is_char_consonant;
 pub mod is_char_english_punctuation;

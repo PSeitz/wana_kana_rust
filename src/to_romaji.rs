@@ -1,5 +1,6 @@
 use crate::options::Options;
 pub(crate) use crate::to_romaji_node_tree::TO_ROMAJI_NODE_TREE;
+use crate::utils::halfwidth_to_fullwidth_katakana::halfwidth_to_fullwidth_katakana;
 use crate::utils::is_char_katakana::is_char_katakana;
 use crate::utils::katakana_to_hiragana::*;
 
@@ -10,6 +11,8 @@ pub fn to_romaji(input: &str) -> String {
 
 /// Convert kana to romaji
 pub fn to_romaji_with_opt(orig: &str, options: Options) -> String {
+    // Full-width first, so that `orig` and `kana` line up char by char
+    let orig = &halfwidth_to_fullwidth_katakana(orig);
     let kana = katakana_to_hiragana_with_opt(orig, true, false);
     let orig_chars = orig.chars().collect::<Vec<_>>();
     let chars = kana.chars().collect::<Vec<_>>();
@@ -253,6 +256,30 @@ mod tests {
             assert_eq!(to_romaji("ﾞ"), "ﾞ");
             assert_eq!(to_romaji("ﾟ"), "ﾟ");
             assert_eq!(to_romaji("ｱﾞｶ"), "aﾞka");
+        }
+
+        #[test]
+        fn converts_long_dash_like_fullwidth() {
+            assert_eq!(to_romaji("ｺｰﾋｰ"), "koohii");
+            assert_eq!(to_romaji("ﾄﾞｰﾅﾂ"), "doonatsu");
+            assert_eq!(to_romaji("ｺｰﾋｰ"), to_romaji("コーヒー"));
+        }
+
+        #[test]
+        fn upcase_katakana_like_fullwidth() {
+            let upcase = |input| {
+                to_romaji_with_opt(
+                    input,
+                    Options {
+                        upcase_katakana: true,
+                        ..Default::default()
+                    },
+                )
+            };
+            assert_eq!(upcase("ﾜﾆｶﾆ"), "WANIKANI");
+            assert_eq!(upcase("ｹﾞｰﾑとｱﾆﾒ"), "GEEMUtoANIME");
+            // 'ﾞ' must not shift the casing of the chars after it
+            assert_eq!(upcase("ｶﾞアと"), "GAAto");
         }
     }
 

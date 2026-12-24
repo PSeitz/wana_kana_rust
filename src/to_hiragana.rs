@@ -1,6 +1,7 @@
 use crate::is_mixed::*;
 use crate::is_romaji::*;
 use crate::options::Options;
+use crate::utils::halfwidth_to_fullwidth_katakana::halfwidth_to_fullwidth_katakana;
 use crate::utils::is_char_english_punctuation::is_char_english_punctuation;
 use crate::utils::katakana_to_hiragana::*;
 use crate::utils::romaji_to_hiragana::romaji_to_hiragana;
@@ -15,6 +16,7 @@ pub fn to_hiragana(input: &str) -> String {
 pub fn to_hiragana_with_opt(input: &str, options: Options) -> String {
     let keep_prolonged = options.keep_prolonged_sound_mark;
     let config = options;
+    let input = &halfwidth_to_fullwidth_katakana(input);
     if config.pass_romaji {
         katakana_to_hiragana_with_opt(input, false, keep_prolonged)
     } else if is_mixed(input) {
@@ -233,6 +235,12 @@ mod tests {
             assert_eq!(to_hiragana("ﾞ"), "ﾞ");
             assert_eq!(to_hiragana("ﾟ"), "ﾟ");
             assert_eq!(to_hiragana("ｱﾟｶ"), "あﾟか");
+        }
+
+        #[test]
+        fn mixed_with_romaji_like_fullwidth() {
+            assert_eq!(to_hiragana("ﾊﾞﾅﾅ banana"), "ばなな ばなな");
+            assert_eq!(to_hiragana("バナナ banana"), "ばなな ばなな");
         }
     }
 
