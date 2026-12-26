@@ -1731,17 +1731,31 @@ lazy_static! {
                             Node {
                                 transitions: Some(vec![
                                     (
+                                        'ぁ',
+                                        Node {
+                                            transitions: None,
+                                            output: "vva",
+                                        },
+                                    ),
+                                    (
+                                        'ぉ',
+                                        Node {
+                                            transitions: None,
+                                            output: "vvo",
+                                        },
+                                    ),
+                                    (
                                         'ぃ',
                                         Node {
                                             transitions: None,
-                                            output: "vvyi",
+                                            output: "vvi",
                                         },
                                     ),
                                     (
                                         'ぇ',
                                         Node {
                                             transitions: None,
-                                            output: "vvye",
+                                            output: "vve",
                                         },
                                     ),
                                     (
@@ -1767,34 +1781,6 @@ lazy_static! {
                                     ),
                                 ]),
                                 output: "vvu",
-                            },
-                        ),
-                        (
-                            'ゔ',
-                            Node {
-                                transitions: None,
-                                output: "vva",
-                            },
-                        ),
-                        (
-                            'ゔ',
-                            Node {
-                                transitions: None,
-                                output: "vvi",
-                            },
-                        ),
-                        (
-                            'ゔ',
-                            Node {
-                                transitions: None,
-                                output: "vve",
-                            },
-                        ),
-                        (
-                            'ゔ',
-                            Node {
-                                transitions: None,
-                                output: "vvo",
                             },
                         ),
                         (
@@ -2528,17 +2514,31 @@ lazy_static! {
                 Node {
                     transitions: Some(vec![
                         (
+                            'ぁ',
+                            Node {
+                                transitions: None,
+                                output: "va",
+                            },
+                        ),
+                        (
+                            'ぉ',
+                            Node {
+                                transitions: None,
+                                output: "vo",
+                            },
+                        ),
+                        (
                             'ぃ',
                             Node {
                                 transitions: None,
-                                output: "vyi",
+                                output: "vi",
                             },
                         ),
                         (
                             'ぇ',
                             Node {
                                 transitions: None,
-                                output: "vye",
+                                output: "ve",
                             },
                         ),
                         (
@@ -2564,34 +2564,6 @@ lazy_static! {
                         ),
                     ]),
                     output: "vu",
-                },
-            ),
-            (
-                'ゔ',
-                Node {
-                    transitions: None,
-                    output: "va",
-                },
-            ),
-            (
-                'ゔ',
-                Node {
-                    transitions: None,
-                    output: "vi",
-                },
-            ),
-            (
-                'ゔ',
-                Node {
-                    transitions: None,
-                    output: "ve",
-                },
-            ),
-            (
-                'ゔ',
-                Node {
-                    transitions: None,
-                    output: "vo",
                 },
             ),
             (
