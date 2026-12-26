@@ -245,7 +245,7 @@ mod tests {
             assert_eq!(to_romaji("ﾀﾞﾁﾞﾂﾞﾃﾞﾄﾞ"), "dajizudedo");
             assert_eq!(to_romaji("ﾊﾞﾋﾞﾌﾞﾍﾞﾎﾞ"), "babibubebo");
             assert_eq!(to_romaji("ﾊﾟﾋﾟﾌﾟﾍﾟﾎﾟ"), "papipupepo");
-            assert_eq!(to_romaji("ｳﾞ"), "vo");
+            assert_eq!(to_romaji("ｳﾞ"), "vu");
         }
 
         #[test]
@@ -264,5 +264,18 @@ mod tests {
     #[test]
     fn check_panic_proptest1() {
         assert_eq!(to_romaji("ヷー"), "waa");
+    }
+
+    #[test]
+    fn vu_syllables() {
+        assert_eq!(to_romaji("ゔ"), "vu");
+        assert_eq!(to_romaji("ヴ"), "vu");
+        assert_eq!(to_romaji("ヴァ"), "va");
+        assert_eq!(to_romaji("ヴィ"), "vi");
+        assert_eq!(to_romaji("ヴェ"), "ve");
+        assert_eq!(to_romaji("ヴォ"), "vo");
+        assert_eq!(to_romaji("ヴュ"), "vyu");
+        assert_eq!(to_romaji("ッヴ"), "vvu");
+        assert_eq!(to_romaji("ッヴァ"), "vva");
     }
 }
